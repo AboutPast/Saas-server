@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>WEB端扫码登陆</title>
+</head>
+<body>
+    <div>
+        <h3>WEB端扫码登录</h3>
+        deviceCode：<input id="deviceCode" type="text" /><br />
+        deviceType：<input id="deviceType" type="text" /><br />
+        <input type="button" id="btnCode" value="获取二维码" onclick="getQrCode()" />
+        <input id="qrCode" type="text" style="width: 250px" readonly="readonly" />
+        <a id="qrWeb">跳转扫码登录页面</a>
+        <p id="codeDesc" style="display: none">WEB端二维码状态：未扫描</p>
+        <p>备注：复制二维码到APP端扫描登录</p>
+    </div>
+</body>
+</html>
+<script src="js/jquery.min.js"></script>
+<script src="js/signalr.min.js"></script>
+<script>
+    var connection = new signalR.HubConnectionBuilder().withUrl("/hubs/loginHub",{
+        skipNegotiation: true, //针对webSocket为默认协议的时候，可以跳过协商
+        transport: signalR.HttpTransportType.WebSockets
+    }).build();
+
+    $("#btnCode").attr("disabled", true);
+
+    connection.start().then(function () {
+        $("#btnCode").attr("disabled", false);
+    }).catch(function (err) {
+        return console.error(err.toString());
+    });
+
+    //获取扫描状态和token
+    connection.on("GetScanState", function (state, loginresult) {
+        if (state == 1) {
+            $("#codeDesc").html("WEB端二维码状态：扫描成功");
+            console.log(loginresult);
+        }
+    });
+
+
+    function getQrCode() {
+        var deviceCode = $("#deviceCode").val();
+        var deviceType = $("#deviceType").val();
+        $.ajax({
+            url: "/studentpassitem/createqrid?deviceCode=" + deviceCode + "&deviceType="+deviceType,
+            contentType: "application/json",
+            type: "GET",
+            success: function (res) {
+                $("#qrCode").val(res.data);
+                $("#qrWeb").attr("href", "app.html?deviceCode=" + deviceCode + "&deviceType=" + deviceType);
+                $("#codeDesc").css("display", "block");
+                connection.invoke("Send", res.data).catch(function (message) {
+                    return console.error(message.toString());
+                });
+            },
+            error: function (res, type, e) {
+                alert(res.responseText);
+            }
+        })
+    }
+</script>

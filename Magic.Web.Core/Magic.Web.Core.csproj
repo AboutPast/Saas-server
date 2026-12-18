@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <NoWarn>1701;1702;1591</NoWarn>
+    <DocumentationFile>Magic.Web.Core.xml</DocumentationFile>
+    <AssemblyName>Magic.Web.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="applicationconfig.json" />
+    <None Remove="dbsettings.json" />
+    <None Remove="Magic.Web.Core.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire.Core" Version="1.8.24" />
+    <PackageReference Include="Hangfire.AspNetCore" Version="1.8.24" />
+    <PackageReference Include="Hangfire.Redis.StackExchange" Version="1.12.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Magic.Web.Core.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Magic.Application\Magic.Application.csproj" />
+  </ItemGroup>
+
+</Project>

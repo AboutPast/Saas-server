@@ -1,0 +1,205 @@
+{
+  "ConnectionStrings": {
+    "RedisConn": "",
+    "DefaultDbString": ""
+  },
+  //如果前端不代理的话，又是axios请求的话，需要添加以下代码
+  "CorsAccessorSettings": {
+    "WithExposedHeaders": [ "Content-Disposition" ]
+  },
+  //动态api配置
+  //"DynamicApiControllerSettings": {
+  //  "DefaultRoutePrefix": "api666" //默认路由前缀，默认api，但是如果action上面写死route的话 就无效了特性的优先级最高
+  //},
+  "AppSettings": {
+    "InjectSpecificationDocument": true //是否开启swagger
+  },
+  "SpecificationDocumentSettings": {
+    "DocumentTitle": "Magic",
+    "DocExpansionState": "None",
+    "GroupOpenApiInfos": [
+      {
+        "Group": "Default",
+        "Title": "通用权限管理平台",
+        "Description": "前后端分离架构，紧随前沿技术",
+        "Version": "1.0.0"
+      },
+      {
+        "Group": "Application",
+        "Title": "业务模块",
+        "Description": "独立业务模块",
+        "Version": "1.0.0"
+      },
+      {
+        "Group": "MiniProgram",
+        "Title": "小程序模块",
+        "Description": "小程序功能接口",
+        "Version": "1.0.0"
+      }
+    ]
+  },
+  "JWTSettings": {
+    "ValidateIssuerSigningKey": true, // 是否验证密钥，bool 类型，默认true
+    "IssuerSigningKey": "",
+    "ValidateIssuer": true, // 是否验证签发方，bool 类型，默认true
+    "ValidIssuer": "magic", // 签发方，string 类型
+    "ValidateAudience": true, // 是否验证签收方，bool 类型，默认true
+    "ValidAudience": "magic", // 签收方，string 类型
+    "ValidateLifetime": true, // 是否验证过期时间，bool 类型，默认true，建议true
+    "ExpiredTime": 1440, // 过期时间，long 类型，单位分钟，默认20分钟
+    "ClockSkew": 5 // 过期时间容错值，long 类型，单位秒，默认5秒
+  },
+  "SnowId": {
+    "WorkerId": "1" // 取值范围0~63,默认1
+  },
+  "OAuth": {
+    "Wechat": {
+      "app_id": "",
+      "app_key": ""
+    }
+  },
+  "UploadFile": {
+    // 文档
+    "Document": {
+      "path": "Upload/Document",
+      "maxSize": 1048576,
+      "contentType": [ "image/jpg", "image/png", "image/jpeg", "image/gif", "image/bmp", "text/plain", "application/pdf", "application/msword", "application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.presentationml.presentation" ]
+    },
+    // 默认
+    "Default": {
+      "path": "Upload/Default",
+      "maxSize": 41943040,
+      "contentType": [ "image/jpg", "image/png", "image/jpeg", "image/gif", "image/bmp", "text/plain", "application/pdf", "application/msword", "application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.presentationml.presentation" ]
+    }
+  },
+
+  "ExtendApi": {
+    "ZHTAccess": {
+      "apiurl": "http://127.0.0.1:1",
+      "appkey": "",
+      "secret": ""
+    }
+  },
+
+  // IP限流配置
+  "IpRateLimiting": {
+    // 例如:设置每分钟5次访问限流
+    // 当False时：每个接口都加入计数，不管你访问哪个接口，只要在一分钟内累计够5次，将禁止访问。
+    // 当True 时：当一分钟请求了5次GetData接口，则该接口将在时间段内禁止访问，但是还可以访问PostData()5次,总得来说是每个接口都有5次在这一分钟，互不干扰。
+    "EnableEndpointRateLimiting": true,
+    // 如果StackBlockedRequests设置为false，拒绝的API调用不会添加到调用次数计数器上。比如：如果客户端每秒发出3个请求并且您设置了每秒一个调用的限制，
+    // 则每分钟或每天计数器等其他限制将仅记录第一个调用，即成功的API调用。如果您希望被拒绝的API调用计入其他时间的显示（分钟，小时等），则必须设置
+    "StackBlockedRequests": false,
+    // 在RealIpHeader使用时，你的Kestrel服务器背后是一个反向代理，如果你的代理服务器使用不同的页眉然后提取客户端IP X-Real-IP使用此选项来设置它。
+    "RealIpHeader": "X-Real-IP",
+    // 将ClientIdHeader被用于提取白名单的客户端ID。如果此标头中存在客户端ID并且与ClientWhitelist中指定的值匹配，则不应用速率限制。
+    "ClientIdHeader": "X-ClientId",
+    // IP白名单:支持Ipv4和Ipv6
+    "IpWhitelist": [],
+    // 端点白名单
+    "EndpointWhitelist": [
+      "*:/queryIsTransfer",
+      "*:/queryStudentState",
+      "*:/queryIsSysOauthUser",
+      "*:/getAddress",
+      "*:/getVerificationInfo",
+      "*:/oauth/wechatLogin",
+      "*:/oauth/wechatGetPhone",
+      "*:/oauth/WchatGetOpenid",
+      "*:/login",
+      "*:/getLoginUser",
+      "*:/getWechatBranchName",
+      "*:/Getlesson",
+      "*:/wechatGetPreRules"
+    ],
+    // 客户端白名单
+    "ClientWhitelist": [],
+    "QuotaExceededResponse": {
+      "Content": "{{\"success\":false,\"code\":429,\"message\":\"访问人数过多,请稍后重试!\",\"result\":null,\"extras\":null}}",
+      "ContentType": "application/json",
+      "StatusCode": 429
+    },
+    // 返回状态码
+    "HttpStatusCode": 429,
+    // API规则,结尾一定要带*
+    "GeneralRules": [
+      // 1秒钟只能调用1次
+      {
+        "Endpoint": "*:/addWechatPractice*",
+        "Period": "1s",
+        "Limit": 5
+      },
+      {
+        "Endpoint": "*",
+        "Period": "1s",
+        "Limit": 10
+      }
+    ]
+  },
+  "IpRateLimitPolicies": {
+    "IpRules": [
+    ]
+  },
+  // 客户端限流配置
+  "ClientRateLimiting": {
+    "EnableEndpointRateLimiting": true,
+    "ClientIdHeader": "X-ClientId",
+    "EndpointWhitelist": [
+      "*:/queryIsTransfer",
+      "*:/queryStudentState",
+      "*:/queryIsSysOauthUser",
+      "*:/getAddress",
+      "*:/getVerificationInfo",
+      "*:/oauth/wechatLogin",
+      "*:/oauth/wechatGetPhone",
+      "*:/oauth/WchatGetOpenid",
+      "*:/login",
+      "*:/getLoginUser",
+      "*:/getWechatBranchName",
+      "*:/Getlesson",
+      "*:/wechatGetPreRules"
+    ],
+    "ClientWhitelist": [],
+    "QuotaExceededResponse": {
+      "Content": "{{\"success\":false,\"code\":429,\"message\":\"访问人数过多,请稍后重试!\",\"result\":null,\"extras\":null}}",
+      "ContentType": "application/json",
+      "StatusCode": 429
+    },
+    "HttpStatusCode": 429,
+    "GeneralRules": [
+      // 1秒钟只能调用1次
+      {
+        "Endpoint": "*:/addWechatPractice*",
+        "Period": "1s",
+        "Limit": 5
+      },
+      {
+        "Endpoint": "*",
+        "Period": "1s",
+        "Limit": 10
+      }
+    ]
+  },
+  "ClientRateLimitPolicies": {
+    "ClientRules": [
+    ]
+  },
+  "CaptchaOpen": false, //是否开启验证码登录,
+  "DxjdFunds": { //大象驾到Pro资金系统
+    "Host": "http://127.0.0.1:1",
+    "AccessKeyId": "",
+    "AccessKeySecret": ""
+  },
+  "DxjdJiShi": { //大象驾到Pro计时平台
+    "Host": "http://127.0.0.1:1",
+    "AccessKeyId": "",
+    "AccessKeySecret": ""
+  },
+  "DxjdApp": { //大象驾到ProAPP
+    "Host": "http://127.0.0.1:1",
+    "AccessKeyId": "",
+    "AccessKeySecret": ""
+  },
+  "ApiHost": "http://127.0.0.1:1",
+  "BgHost": "http://127.0.0.1:1"
+}

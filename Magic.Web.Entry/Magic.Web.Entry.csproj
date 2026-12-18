@@ -1,0 +1,102 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net6.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UserSecretsId>aa1cd362-1bdb-4ac9-ad5c-461b3b5b1003</UserSecretsId>
+		<SatelliteResourceLanguages>en-US</SatelliteResourceLanguages>
+		<AssemblyName>Magic.Web.Entry</AssemblyName>
+		<PublishReadyToRunComposite>true</PublishReadyToRunComposite>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Content Remove="wwwroot\Captcha\Font\站酷酷黑体.ttf" />
+		<Content Remove="wwwroot\Captcha\Image\1.jpg" />
+		<Content Remove="wwwroot\Captcha\Image\2.jpg" />
+		<Content Remove="wwwroot\Captcha\Image\3.jpg" />
+		<Content Remove="wwwroot\Captcha\Image\4.jpg" />
+		<Content Remove="wwwroot\Captcha\Image\5.jpg" />
+		<Content Remove="wwwroot\Captcha\Image\6.jpg" />
+		<Content Remove="wwwroot\Captcha\Image\7.jpg" />
+		<Content Remove="wwwroot\Captcha\Image\8.jpg" />
+		<Content Remove="wwwroot\Template\Entity.cs.vm" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="Dockerfile">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="Magic.db">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="wwwroot\Captcha\Image\1.jpg">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Captcha\Image\2.jpg">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Captcha\Image\3.jpg">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Captcha\Image\4.jpg">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Captcha\Image\5.jpg">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Captcha\Image\6.jpg">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Captcha\Image\7.jpg">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Captcha\Image\8.jpg">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Template\addForm.vue.vm">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Template\Dto.cs.vm">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Template\editForm.vue.vm">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Template\Entity.cs.vm">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Template\index.vue.vm">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Template\Manage.js.vm">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Include="wwwroot\Web\js\jquery.min.js" />
+		<None Include="wwwroot\Web\js\signalr.min.js" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="templates\" />
+		<Folder Include="wwwroot\Upload\Default\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Magic.Web.Core\Magic.Web.Core.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Content Update="wwwroot\data\distGolData.js">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Update="wwwroot\data\ip2region_v4.xdb">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Update="wwwroot\data\qqwry.dat">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+
+</Project>

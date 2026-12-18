@@ -1,0 +1,163 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <NoWarn>1701;1702;1591</NoWarn>
+    <DocumentationFile>Magic.Core.xml</DocumentationFile>
+    <Version>1.0.0</Version>
+    <Authors></Authors>
+    <Company></Company>
+    <Product></Product>
+    <Description></Description>
+    <Copyright></Copyright>
+    <PackageLicenseExpression></PackageLicenseExpression>
+    <PackageProjectUrl></PackageProjectUrl>
+    <PackageIcon></PackageIcon>
+    <RepositoryUrl></RepositoryUrl>
+    <RepositoryType></RepositoryType>
+    <PackageId></PackageId>
+    <AssemblyName>Magic.Core</AssemblyName>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Cache\**" />
+    <Compile Remove="EventSubscriber\**" />
+    <Compile Remove="Hubs\**" />
+    <Compile Remove="Job\**" />
+    <Compile Remove="OAuth\Wechat1\**" />
+    <Compile Remove="Option\**" />
+    <Compile Remove="Service\CodeGen\**" />
+    <Compile Remove="Service\DataBase\**" />
+    <Compile Remove="Service\Document\**" />
+    <Compile Remove="Service\Emp\**" />
+    <Compile Remove="Service\Log\**" />
+    <Compile Remove="Service\Notice\**" />
+    <Compile Remove="Service\OAuth\新文件夹\**" />
+    <Compile Remove="Service\OnlineUser\**" />
+    <Compile Remove="Service\Pos\**" />
+    <Compile Remove="Service\Print\**" />
+    <Compile Remove="Service\Timer\**" />
+    <Compile Remove="Service\Trash\**" />
+    <Compile Remove="SimpleQueue\**" />
+    <EmbeddedResource Remove="Cache\**" />
+    <EmbeddedResource Remove="EventSubscriber\**" />
+    <EmbeddedResource Remove="Hubs\**" />
+    <EmbeddedResource Remove="Job\**" />
+    <EmbeddedResource Remove="OAuth\Wechat1\**" />
+    <EmbeddedResource Remove="Option\**" />
+    <EmbeddedResource Remove="Service\CodeGen\**" />
+    <EmbeddedResource Remove="Service\DataBase\**" />
+    <EmbeddedResource Remove="Service\Document\**" />
+    <EmbeddedResource Remove="Service\Emp\**" />
+    <EmbeddedResource Remove="Service\Log\**" />
+    <EmbeddedResource Remove="Service\Notice\**" />
+    <EmbeddedResource Remove="Service\OAuth\新文件夹\**" />
+    <EmbeddedResource Remove="Service\OnlineUser\**" />
+    <EmbeddedResource Remove="Service\Pos\**" />
+    <EmbeddedResource Remove="Service\Print\**" />
+    <EmbeddedResource Remove="Service\Timer\**" />
+    <EmbeddedResource Remove="Service\Trash\**" />
+    <EmbeddedResource Remove="SimpleQueue\**" />
+    <None Remove="Cache\**" />
+    <None Remove="EventSubscriber\**" />
+    <None Remove="Hubs\**" />
+    <None Remove="Job\**" />
+    <None Remove="OAuth\Wechat1\**" />
+    <None Remove="Option\**" />
+    <None Remove="Service\CodeGen\**" />
+    <None Remove="Service\DataBase\**" />
+    <None Remove="Service\Document\**" />
+    <None Remove="Service\Emp\**" />
+    <None Remove="Service\Log\**" />
+    <None Remove="Service\Notice\**" />
+    <None Remove="Service\OAuth\新文件夹\**" />
+    <None Remove="Service\OnlineUser\**" />
+    <None Remove="Service\Pos\**" />
+    <None Remove="Service\Print\**" />
+    <None Remove="Service\Timer\**" />
+    <None Remove="Service\Trash\**" />
+    <None Remove="SimpleQueue\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Attributes\SqlSugarUnitOfWorkAttribute.cs" />
+    <Compile Remove="ConfigOption\AppSettings.cs" />
+    <Compile Remove="Entity\Basement\ICreateUserId.cs" />
+    <Compile Remove="Entity\Basement\ISysOrg.cs" />
+    <Compile Remove="Entity\Basement\ITenantId.cs" />
+    <Compile Remove="Entity\Documentation.cs" />
+    <Compile Remove="Entity\SysCodeGen.cs" />
+    <Compile Remove="Entity\SysCodeGenConfig.cs" />
+    <Compile Remove="Entity\SysEmp.cs" />
+    <Compile Remove="Entity\SysEmpExtOrgPos.cs" />
+    <Compile Remove="Entity\SysEmpPos.cs" />
+    <Compile Remove="Entity\SysLogAudit.cs" />
+    <Compile Remove="Entity\SysLogEx.cs" />
+    <Compile Remove="Entity\SysLogOp.cs" />
+    <Compile Remove="Entity\SysLogVis.cs" />
+    <Compile Remove="Entity\SysNotice.cs" />
+    <Compile Remove="Entity\SysNoticeUser.cs" />
+    <Compile Remove="Entity\SysOnlineUser.cs" />
+    <Compile Remove="Entity\SysPos.cs" />
+    <Compile Remove="Entity\SysPrint.cs" />
+    <Compile Remove="Entity\SysTimer.cs" />
+    <Compile Remove="Enum\CacheType.cs" />
+    <Compile Remove="Enum\DataOpTypeEnum.cs" />
+    <Compile Remove="Enum\DataScopeEnum.cs" />
+    <Compile Remove="Enum\DocumentTypeEnum.cs" />
+    <Compile Remove="Enum\FileExtensionEnum.cs" />
+    <Compile Remove="Enum\LoginTypeEnum.cs" />
+    <Compile Remove="Enum\MenuWeightEnum.cs" />
+    <Compile Remove="Enum\NoticeStatusEnum.cs" />
+    <Compile Remove="Enum\NoticeTypeEnum.cs" />
+    <Compile Remove="Enum\NoticeUserStatusEnum.cs" />
+    <Compile Remove="Enum\QueryTypeEnum.cs" />
+    <Compile Remove="Enum\RequestTypeEnum.cs" />
+    <Compile Remove="Enum\RoleType.cs" />
+    <Compile Remove="Extension\BStyleServiceExtension.cs" />
+    <Compile Remove="Extension\PageInputOrder.cs" />
+    <Compile Remove="Filter\RequestActionFilter.cs" />
+    <Compile Remove="Filter\SqlSugarUnitOfWorkFilter.cs" />
+    <Compile Remove="OAuth\AuthorizeResult.cs" />
+    <Compile Remove="OAuth\IUserInfoModel.cs" />
+    <Compile Remove="OAuth\OAuthLoginBase.cs" />
+    <Compile Remove="SqlSugar\SqlSugarSetup.cs" />
+    <Compile Remove="Util\BaseIdInput.cs" />
+    <Compile Remove="Util\CodeGenUtil.cs" />
+    <Compile Remove="Util\OSSClientUtil.cs" />
+    <Compile Remove="Util\String\Base64Util.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Magic.Core.xml" />
+    <None Remove="logo.png" />
+    <None Remove="logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Magic.Core.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Baidu.AI" Version="4.15.16" />
+    <PackageReference Include="FreeRedis" Version="1.5.5" />
+    <PackageReference Include="Furion.Extras.Authentication.JwtBearer" Version="4.0.1" />
+    <PackageReference Include="Furion.Extras.ObjectMapper.Mapster" Version="4.0.1" />
+    <PackageReference Include="Furion.Pure" Version="4.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="6.0.7" />
+    <PackageReference Include="MiniExcel" Version="1.44.1" />
+    <PackageReference Include="QQWry" Version="1.3.1" />
+    <PackageReference Include="Serilog" Version="4.4.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageReference Include="Serilog.Sinks.Seq" Version="9.1.0" />
+    <PackageReference Include="SqlSugarCore" Version="5.1.4.216" />
+    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.7.3" />
+    <PackageReference Include="UAParser" Version="3.1.47" />
+    <PackageReference Include="IP2Region.Net" Version="3.0.2" />
+    <PackageReference Include="Yitter.IdGenerator" Version="1.0.14" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,24 @@
+﻿using Magic.Core.Entity;
+using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace Magic.Core.Service;
+
+public interface ISysRoleService
+{
+    Task AddRole(AddRoleInput input);
+    Task DeleteRole(DeleteRoleInput input);
+    Task<string> GetNameByRoleId(long roleId);
+    Task<dynamic> GetRoleDropDown();
+    Task<SysRole> GetRoleInfo([FromQuery] QueryRoleInput input);
+    Task<dynamic> GetRoleList([FromQuery] RoleInput input);
+    Task<List<long>> GetUserDataScopeIdList(List<long> roleIdList, long orgId, long userId);
+    Task<List<RoleOutput>> GetUserRole(long userId);
+    Task GrantData(GrantRoleDataInput input);
+    Task GrantMenu(GrantRoleMenuInput input);
+    Task<List<long>> OwnData([FromQuery] QueryRoleInput input);
+    Task<List<OwnMenuOutput>> OwnMenu([FromQuery] QueryRoleInput input);
+    Task<object> QueryRolePageList([FromQuery] RoleInput input);
+    Task UpdateRole(UpdateRoleInput input);
+}

@@ -1,0 +1,97 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <NoWarn>1701;1702;1591</NoWarn>
+    <DocumentationFile>Magic.Application.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Entity\DateMasking\**" />
+    <Compile Remove="Entity\新文件夹2\**" />
+    <Compile Remove="Service\ChannelOpenRecord\**" />
+    <Compile Remove="Service\DateMasking\**" />
+    <Compile Remove="Service\Notice\**" />
+    <Compile Remove="Service\QuotaManagement\**" />
+    <Compile Remove="Service\QuotaUsageRecord\**" />
+    <Compile Remove="Service\RefundApplication\**" />
+    <EmbeddedResource Remove="Entity\DateMasking\**" />
+    <EmbeddedResource Remove="Entity\新文件夹2\**" />
+    <EmbeddedResource Remove="Service\ChannelOpenRecord\**" />
+    <EmbeddedResource Remove="Service\DateMasking\**" />
+    <EmbeddedResource Remove="Service\Notice\**" />
+    <EmbeddedResource Remove="Service\QuotaManagement\**" />
+    <EmbeddedResource Remove="Service\QuotaUsageRecord\**" />
+    <EmbeddedResource Remove="Service\RefundApplication\**" />
+    <None Remove="Entity\DateMasking\**" />
+    <None Remove="Entity\新文件夹2\**" />
+    <None Remove="Service\ChannelOpenRecord\**" />
+    <None Remove="Service\DateMasking\**" />
+    <None Remove="Service\Notice\**" />
+    <None Remove="Service\QuotaManagement\**" />
+    <None Remove="Service\QuotaUsageRecord\**" />
+    <None Remove="Service\RefundApplication\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Entity\ChannelOpenRecord.cs" />
+    <Compile Remove="Entity\DBEntityTenant.cs" />
+    <Compile Remove="Entity\DEntityBase.cs" />
+    <Compile Remove="Entity\GuidEntity.cs" />
+    <Compile Remove="Entity\QuotaManagement.cs" />
+    <Compile Remove="Entity\QuotaUsageRecord.cs" />
+    <Compile Remove="Entity\RefundApplication.cs" />
+    <Compile Remove="Entity\Student\StudentCurPractiseItem.cs" />
+    <Compile Remove="Entity\Student\StudentTrainingRecord.cs" />
+    <Compile Remove="Entity\Student\StudentTrainingTimeLine.cs" />
+    <Compile Remove="Entity\Training\StudentDeductItem.cs" />
+    <Compile Remove="Entity\Training\StudentTrainning.cs" />
+    <Compile Remove="Entity\Wechat\Wechat.cs" />
+    <Compile Remove="Enum\AllocateSettingEnum.cs" />
+    <Compile Remove="Enum\ChannelStatusEnum.cs" />
+    <Compile Remove="Enum\ChannelTypeEnum.cs" />
+    <Compile Remove="Enum\MerchantAuditStateEnum.cs" />
+    <Compile Remove="Enum\OpenStatusEnum.cs" />
+    <Compile Remove="Enum\QuotaTypeEnum.cs" />
+    <Compile Remove="Enum\RefundStatusEnum.cs" />
+    <Compile Remove="Enum\TrainingEnum.cs" />
+    <Compile Remove="Enum\UsageStatusEnum.cs" />
+    <Compile Remove="Enum\UsageTypeEnum.cs" />
+    <Compile Remove="Service\Order\OrderNotifyService.cs" />
+    <Compile Remove="Service\Student\Dto\StudentTrainingRecordInput.cs" />
+    <Compile Remove="Service\Student\Dto\StudentTrainingTimeLineInput.cs" />
+    <Compile Remove="Service\Student\IStudentCurPractiseItemService.cs" />
+    <Compile Remove="Service\Student\IStudentTrainingRecordService.cs" />
+    <Compile Remove="Service\Student\IStudentTrainingTimeLineService.cs" />
+    <Compile Remove="Service\Student\StudentCurPractiseItemService.cs" />
+    <Compile Remove="Service\Student\StudentTrainingRecordService.cs" />
+    <Compile Remove="Service\Student\StudentTrainingTimeLineService.cs" />
+    <Compile Remove="Service\Wechat\Dto\WechatNoticeInput.cs" />
+    <Compile Remove="Service\Wechat\IWechatNoticeService.cs" />
+    <Compile Remove="Service\Wechat\WechatNoticeService.cs" />
+    <Compile Remove="Util\DateTimeToCron.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="applicationsettings.json" />
+    <None Remove="Magic.Application.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Magic.Application.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire.Core" Version="1.8.24" />
+    <PackageReference Include="System.Net.Http" Version="4.3.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Magic.Core\Magic.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Service\FaceLogin\Dto\" />
+  </ItemGroup>
+
+</Project>

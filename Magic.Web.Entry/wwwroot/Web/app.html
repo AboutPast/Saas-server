@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html style="background-image: url('img/xyinputbgimg.png'); background-repeat: no-repeat; background-size: 100% 100%; width: 100%; height: 100%;">
+<head>
+    <style type="text/css">
+        table {
+            width: 100%;
+            height: 100%;
+        }
+
+        tr {
+            height: 100px;
+        }
+
+        .tdLeft {
+            width: 0px;
+        }
+
+        .tdCenter {
+            text-align: center;
+            width: 100%;
+        }
+
+        input[type='text'] {
+            padding-left: 20px;
+            border: none;
+            background-color: rgba(0,0,0,0);
+            background-image: url(img/inputText.png);
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+        }
+
+        .inputCode {
+            height: 80px;
+            width: 520px;
+            font-size: 30px;
+        }
+
+        label {
+            width: 341px;
+            display: block;
+            font-size: 40px;
+            font-family: 黑体;
+            margin-left: 0px;
+        }
+
+        #btnActiveCode {
+            border: none;
+            background-color: rgba(0,0,0,0);
+            background-image: url('img/btn.png');
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            width: 200px;
+            height: 120px;
+            font-size: 30px;
+            font-family: 黑体;
+        }
+
+        .btn {
+            border: none;
+            background-color: rgba(0,0,0,0);
+            background-image: url('img/btn.png');
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            width: 200px;
+            height: 120px;
+            font-size: 30px;
+            font-family: 黑体;
+        }
+
+        .mobileCodeInput {
+            position: absolute;
+            visibility: hidden;
+            background-color: rgba(128, 128, 128,0.9);
+            top: 0px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .tdCodeCenter {
+            text-align: center;
+            width: 50%;
+        }
+    </style>
+    <meta charset="utf-8" />
+    <title>扫码登陆</title>
+</head>
+<body>
+    <div>
+        <table>
+            <tr style="height: 300px;">
+                <td></td>
+                <td class="tdCenter"></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="tdCenter">
+                </td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: right;"></td>
+                <td class="tdCenter">
+                    <div style="display: inline-block">
+                        <label>输入登录信息：</label>
+                    </div>
+                    <input id="inputContent" name="inputContent" runat="server" class="inputCode" type="text" />
+                </td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td class="tdCenter">
+                    <div style="display: inline-block">
+                        <label></label>
+                    </div>
+                    <input id="btnActiveCode" type="button" value="提交" name="btnActiveCode" runat="server" onclick="BtnActive()" />
+                </td>
+                <td></td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
+<script src="js/jquery.min.js"></script>
+<script>
+    function getQueryString(name) {
+        var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)"); //构造一个含有目标参数的正则表达式对象  
+        var r = window.location.search.substr(1).match(reg);  //匹配目标参数
+        if (r != null) return decodeURI(r[2]); return null;
+    }
+
+    function BtnActive() {
+        var deviceCode = getQueryString("deviceCode");
+        var deviceType = getQueryString("deviceType");
+        var phone = $("#inputContent").val();
+        if (deviceCode==null || deviceCode.length <= 0) {
+            alert("设备号为空，请重新扫码！");
+            return;
+        }
+        if (deviceType == null || deviceType.length <= 0) {
+            alert("设备类型为空，请重新扫码！");
+            return;
+        }
+        if (phone==null || phone.length<=0) {
+            alert("请输入手机号！");
+            return;
+        }
+        var postdata = {
+            isqrlogin: true,
+            phone: phone,
+            deviceCode: deviceCode
+        };
+        $.ajax({
+            url: "/studentpassitem/logindevice",
+            contentType: "application/json",
+            dataType: "json",
+            type: "Post",
+            data: JSON.stringify(postdata),
+            success: function (res) {
+                if (res.success) {
+                    alert("手机端扫描登陆成功");
+                } else {
+                    alert(res.message);
+                }
+            },
+            error: function (res, type, e) {
+                alert(res.responseText);
+            }
+        })
+    }
+</script>
